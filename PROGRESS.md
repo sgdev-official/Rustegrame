@@ -60,8 +60,12 @@ Zero JS/TS/Electron.
   (`Client`, `Dialog`, `Peer`, `Message`, `InputMessage`, `delete_messages`, `check_password`).
 - [x] `UpdatesLike` path verified (`grammers_session::updates::UpdatesLike`).
 - [x] egui 0.29 APIs checked (`Ui::allocate_ui_at_rect` exists/deprecated, `Rounding`/`Frame` builders).
-- [ ] **GitHub Actions compile** — local `cargo build` is intentionally forbidden; CI is the source of truth.
-- [ ] First green CI run and tagged release.
+- [x] **GitHub Actions compile** — local `cargo build` is intentionally forbidden; CI is the source of truth.
+  - Run: Windows x86_64 ✅, Linux x86_64 ✅.
+  - Linux release binary: **9.2 MB** (`target/x86_64-unknown-linux-gnu/release/rustegrams`).
+  - Windows installer: **4.8 MB** (`Rustegrams-0.1.0-windows-x64-setup.exe`), Inno Setup step green.
+- [x] First green CI run (both platforms) and artifact uploads.
+- [x] Tagged `v0.1.0` release.
 
 ## Memory budget
 
