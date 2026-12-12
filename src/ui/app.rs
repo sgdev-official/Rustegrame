@@ -86,6 +86,8 @@ impl App {
             forward_msg: None,
             show_settings: false,
             show_theme: false,
+            login_code: String::new(),
+            login_password: String::new(),
             status: String::new(),
             error: None,
         };
@@ -120,15 +122,15 @@ impl App {
         visuals.faint_bg_color = self.theme.surface_alt();
         visuals.override_text_color = Some(self.theme.text());
         visuals.selection.bg_fill = accent.gamma_multiply(0.35);
-        visuals.selection.stroke = egui::Stroke::new(1.0, accent);
-        visuals.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0, border);
+        visuals.selection.stroke = egui::Stroke::new(1.0_f32, accent);
+        visuals.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0_f32, border);
         visuals.widgets.inactive.weak_bg_fill = self.theme.surface_alt();
         visuals.widgets.inactive.bg_fill = self.theme.surface_alt();
-        visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, border);
+        visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0_f32, border);
         visuals.widgets.hovered.weak_bg_fill = self.theme.surface_alt();
-        visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.0, accent);
+        visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.0_f32, accent);
         visuals.widgets.active.weak_bg_fill = self.theme.surface();
-        visuals.widgets.active.bg_stroke = egui::Stroke::new(1.0, self.theme.accent_alt());
+        visuals.widgets.active.bg_stroke = egui::Stroke::new(1.0_f32, self.theme.accent_alt());
         ctx.set_visuals(visuals);
         ctx.style_mut(|style| {
             style.spacing.item_spacing = egui::vec2(8.0, 6.0);

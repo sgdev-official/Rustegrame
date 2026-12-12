@@ -36,7 +36,9 @@ pub fn settings_body(
         });
         ui.horizontal(|ui| {
             ui.label("phone");
-            ui.text_edit_singleline(&mut draft.phone).hint_text("+15551234567");
+            ui.add(
+                egui::TextEdit::singleline(&mut draft.phone).hint_text("+15551234567"),
+            );
         });
 
         ui.add_space(8.0);

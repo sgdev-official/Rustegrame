@@ -40,18 +40,18 @@ pub fn wallpaper(painter: &egui::Painter, rect: Rect, theme: &Theme, show_doodle
                     painter.circle_stroke(
                         Pos2::new(x, y),
                         18.0,
-                        Stroke::new(1.2, tint),
+                        Stroke::new(1.2_f32, tint),
                     );
                 }
                 1 => {
                     let p = Pos2::new(x, y);
                     painter.line_segment(
                         [p - egui::vec2(11.0, 0.0), p + egui::vec2(11.0, 0.0)],
-                        Stroke::new(1.2, tint),
+                        Stroke::new(1.2_f32, tint),
                     );
                     painter.line_segment(
                         [p - egui::vec2(0.0, 11.0), p + egui::vec2(0.0, 11.0)],
-                        Stroke::new(1.2, tint),
+                        Stroke::new(1.2_f32, tint),
                     );
                 }
                 2 => {
@@ -61,14 +61,14 @@ pub fn wallpaper(painter: &egui::Painter, rect: Rect, theme: &Theme, show_doodle
                     let a = Pos2::new(x - 10.0, y + 7.0);
                     let b = Pos2::new(x, y - 7.0);
                     let c = Pos2::new(x + 10.0, y + 7.0);
-                    painter.line_segment([a, b], Stroke::new(1.2, tint));
-                    painter.line_segment([b, c], Stroke::new(1.2, tint));
+                    painter.line_segment([a, b], Stroke::new(1.2_f32, tint));
+                    painter.line_segment([b, c], Stroke::new(1.2_f32, tint));
                 }
                 _ => {
                     painter.rect_stroke(
                         Rect::from_center_size(Pos2::new(x, y), egui::vec2(16.0, 16.0)),
                         3.0,
-                        Stroke::new(1.0, tint),
+                        Stroke::new(1.0_f32, tint),
                     );
                 }
             }
@@ -88,13 +88,13 @@ pub fn accent_tick(painter: &egui::Painter, rect: Rect, color: egui::Color32) {
             Pos2::new(rect.left(), y - 5.0),
             Pos2::new(rect.left() + 5.0, y),
         ],
-        Stroke::new(2.0, color),
+        Stroke::new(2.0_f32, color),
     );
     painter.line_segment(
         [
             Pos2::new(rect.left() + 5.0, y),
             Pos2::new(rect.left() + 14.0, y - 8.0),
         ],
-        Stroke::new(2.0, color),
+        Stroke::new(2.0_f32, color),
     );
 }
